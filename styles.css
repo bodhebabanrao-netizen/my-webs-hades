@@ -1,20 +1,23 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
+    background-color: #ffe5ec;
+    color: #333;
 }
 
 header {
-    background-color: #333;
+    background-color: #ff758f;
     color: white;
-    padding: 1rem;
+    padding: 2rem 1rem;
     text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 nav ul {
     list-style: none;
     padding: 0;
+    margin-top: 1rem;
 }
 
 nav ul li {
@@ -25,22 +28,102 @@ nav ul li {
 nav a {
     color: white;
     text-decoration: none;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.8;
 }
 
 section {
-    padding: 2rem;
-    margin: 1rem;
+    padding: 3rem 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
     background-color: white;
-    border-radius: 8px;
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(255, 117, 143, 0.2);
+    text-align: center;
+}
+
+h2 {
+    color: #ff758f;
+    margin-bottom: 1.5rem;
 }
 
 footer {
     text-align: center;
-    padding: 1rem;
-    background-color: #333;
+    padding: 2rem;
+    background-color: #ff758f;
     color: white;
+    margin-top: 3rem;
 }
 
-.recipe {
-    margin-bottom: 1rem;
+.memory {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-bottom: 1px dashed #ff758f;
+}
+
+.memory:last-child {
+    border-bottom: none;
+}
+
+#reveal-btn {
+    background-color: #ff758f;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+#reveal-btn:hover {
+    background-color: #ff4d6d;
+    transform: scale(1.05);
+}
+
+/* Heart Animation */
+.heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+#heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+#heart:before,
+#heart:after {
+    position: absolute;
+    content: "";
+    left: 50px;
+    top: 0;
+    width: 50px;
+    height: 80px;
+    background: #ff758f;
+    border-radius: 50px 50px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+#heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
 }
