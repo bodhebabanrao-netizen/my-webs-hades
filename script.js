@@ -1,6 +1,42 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Scuderia Amore initialized.');
 
+    // Cursor Trail Logic
+    document.addEventListener('mousemove', function(e) {
+        const particle = document.createElement('div');
+        particle.className = 'trail-particle';
+        particle.style.left = e.clientX + 'px';
+        particle.style.top = e.clientY + 'px';
+
+        // Randomize size slightly
+        const size = Math.random() * 6 + 4;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 600);
+    });
+
+    // Scroll Reveal Logic
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, main.hero').forEach(el => {
+        observer.observe(el);
+    });
+
     // 1. Envelope Animation Logic (messages.html)
     const envelope = document.getElementById('envelope');
     const envelopeWrapper = document.getElementById('envelope-wrapper');
