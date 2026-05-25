@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compose - Scuderia Amore</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">F</div>
+            <div class="logo-text">Scuderia Amore</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="messages.html">Messages</a></li>
+                <li><a href="compose.html">Compose</a></li>
+                <li><a href="journey.html">Story</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="compose">
+        <h2>Compose a Message</h2>
+        <div class="compose-container">
+            <p>Write something special for your loved one. Once you're done, generate a link and share it with them.</p>
+            <textarea id="message-input" placeholder="Type your message here..."></textarea>
+
+            <div class="custom-panel" style="background: #1a1a1a; margin-bottom: 2rem; display: block;">
+                <h3 style="color: var(--ferrari-red); font-size: 1rem; margin-top: 0;">Customize Envelope</h3>
+                <div style="display: flex; gap: 2rem; align-items: center; justify-content: center;">
+                    <div>
+                        <label for="env-color-picker">Color:</label>
+                        <input type="color" id="env-color-picker" value="#ff2800">
+                    </div>
+                    <div>
+                        <label for="env-radius-slider">Corners:</label>
+                        <input type="range" id="env-radius-slider" min="0" max="50" value="10">
+                    </div>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="cta-button">Generate Link</button>
+
+            <div id="link-area" class="generated-link-area">
+                <p>Your special link is ready:</p>
+                <code id="link-display" class="link-display"></code>
+                <button id="copy-btn" class="cta-button" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Copy Link</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 SCUDERIA AMORE - ENGINEERED FOR BEAUTY</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
