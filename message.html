@@ -19,11 +19,28 @@
         </nav>
     </header>
 
-    <section id="message">
-        <h2>My Message</h2>
-        <p>You make small moments feel like the point. Thank you for being my vacation from the rest of the world.</p>
-        <button id="reveal-btn">Click to reveal my heart</button>
-        <p id="secret-note" style="display:none; color: #ff758f; font-weight: bold; margin-top: 20px; font-size: 1.2rem;">I love you more than words can say! ❤️</p>
+    <section id="message-section">
+        <h2>Send a Heartfelt Message</h2>
+        <p>Type your message below and click the envelope to reveal it!</p>
+
+        <div class="custom-panel">
+            <label for="env-color-picker">Color:</label>
+            <input type="color" id="env-color-picker" value="#ff2800">
+
+            <label for="env-radius-slider">Shape:</label>
+            <input type="range" id="env-radius-slider" min="0" max="50" value="10">
+        </div>
+
+        <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="letter">
+                    <div id="msg-display">Your message will appear here...</div>
+                </div>
+            </div>
+        </div>
+
+        <textarea id="user-msg-input" rows="4" placeholder="Write your heartfelt message here..."></textarea>
     </section>
 
     <footer>
