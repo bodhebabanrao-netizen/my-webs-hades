@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cursor Trail Logic
     document.addEventListener('mousemove', function(e) {
+        // Disable on touch devices to avoid interference
+        if (window.matchMedia("(pointer: coarse)").matches) return;
+
         const particle = document.createElement('div');
         particle.className = 'trail-particle';
         particle.style.left = e.clientX + 'px';
